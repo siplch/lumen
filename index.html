@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0a07" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lumen" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <title>Lumen — A Contemplation of Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deepest: #0e0a07;
+      --bg-warm: #1a130c;
+      --bg-soft: #241a11;
+      --candle: #e8c88a;
+      --candle-bright: #f4dca8;
+      --candle-deep: #8c6a2f;
+      --ink: #e8dcc4;
+      --ink-soft: #b8a888;
+      --ink-faint: #6e5f48;
+      --accent: #c9a75e;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(201, 167, 94, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 80%, rgba(140, 106, 47, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-deepest) 0%, var(--bg-warm) 50%, var(--bg-deepest) 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      padding: calc(2rem + env(safe-area-inset-top)) 1.5rem calc(4rem + env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(232, 200, 138, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(232, 200, 138, 0.02) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0 0.5 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .lumen-container {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slowFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes gentleRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lumen-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-top: 1rem;
+    }
+
+    .lumen-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 2.5rem;
+      letter-spacing: 0.12em;
+      color: var(--candle-bright);
+      margin: 0 0 0.5rem 0;
+      text-shadow: 0 0 30px rgba(232, 200, 138, 0.25);
+    }
+
+    .lumen-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+
+    .lumen-ornament {
+      text-align: center;
+      color: var(--candle-deep);
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      letter-spacing: 0.5em;
+    }
+
+    .home-intro {
+      text-align: center;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      padding: 0 1rem;
+    }
+
+    .home-intro em {
+      color: var(--candle);
+      font-style: italic;
+    }
+
+    .contemplation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contemplation-card {
+      background: linear-gradient(135deg, rgba(36, 26, 17, 0.7) 0%, rgba(26, 19, 12, 0.5) 100%);
+      border: 1px solid rgba(201, 167, 94, 0.2);
+      border-radius: 2px;
+      padding: 1.5rem 1.75rem;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contemplation-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 50%, rgba(232, 200, 138, 0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .contemplation-card:hover,
+    .contemplation-card:active {
+      border-color: rgba(201, 167, 94, 0.5);
+    }
+
+    .contemplation-card:hover::before,
+    .contemplation-card:active::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--candle-bright);
+      margin: 0 0 0.35rem 0;
+      letter-spacing: 0.03em;
+    }
+
+    .card-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .duration-screen {
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .duration-contemplation-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--candle-bright);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .duration-epigraph {
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      margin: 0 0 3rem 0;
+      line-height: 1.6;
+      padding: 0 1rem;
+    }
+
+    .duration-prompt {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin: 0 0 2rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .duration-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .duration-btn {
+      background: transparent;
+      border: 1px solid rgba(201, 167, 94, 0.3);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      padding: 1rem 1.5rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .duration-btn:hover,
+    .duration-btn:active {
+      border-color: var(--candle);
+      background: rgba(201, 167, 94, 0.06);
+      color: var(--candle-bright);
+    }
+
+    .duration-btn-detail {
+      display: block;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      margin-top: 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link {
+      display: inline-block;
+      background: none;
+      border: none;
+      color: var(--ink-faint);
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 2rem;
+      transition: color 0.3s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link:hover,
+    .back-link:active {
+      color: var(--ink-soft);
+    }
+
+    .session-screen {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session-progress {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .progress-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(201, 167, 94, 0.2);
+      transition: all 0.6s ease;
+    }
+
+    .progress-dot.active {
+      background: var(--candle);
+      box-shadow: 0 0 8px rgba(232, 200, 138, 0.5);
+    }
+
+    .progress-dot.past {
+      background: var(--candle-deep);
+    }
+
+    .stage-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: slowFade 1.2s ease-out;
+    }
+
+    .stage-numeral {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--candle-deep);
+      letter-spacing: 0.4em;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .stage-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--candle-bright);
+      letter-spacing: 0.15em;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .stage-voice {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+    }
+
+    .session-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 0;
+      min-height: 280px;
+    }
+
+    .session-line {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.35rem;
+      line-height: 1.85;
+      color: var(--ink);
+      text-align: center;
+      margin: 0;
+      letter-spacing: 0.01em;
+      animation: gentleRise 1s ease-out;
+    }
+
+    .session-line em {
+      color: var(--candle-bright);
+      font-style: italic;
+    }
+
+    .session-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(201, 167, 94, 0.12);
+    }
+
+    .control-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .control-btn:hover:not(:disabled),
+    .control-btn:active:not(:disabled) {
+      color: var(--candle-bright);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .control-btn.primary {
+      color: var(--candle);
+      border: 1px solid rgba(201, 167, 94, 0.35);
+      padding: 0.6rem 1.75rem;
+      border-radius: 2px;
+    }
+
+    .control-btn.primary:hover,
+    .control-btn.primary:active {
+      background: rgba(201, 167, 94, 0.08);
+      border-color: var(--candle);
+    }
+
+    .line-counter {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      color: var(--ink-faint);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .closing-screen {
+      text-align: center;
+      padding: 4rem 1rem;
+      animation: slowFade 1.5s ease-out;
+    }
+
+    .closing-ornament {
+      color: var(--candle-deep);
+      font-size: 1.5rem;
+      letter-spacing: 0.8em;
+      margin-bottom: 2rem;
+    }
+
+    .closing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin: 0 0 0.75rem 0;
+      letter-spacing: 0.04em;
+    }
+
+    .closing-scripture {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      margin: 0 0 3rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .closing-btn {
+      background: transparent;
+      border: 1px solid rgba(201, 167, 94, 0.3);
+      color: var(--candle);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.15em;
+      padding: 0.75rem 2rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .closing-btn:hover,
+    .closing-btn:active {
+      border-color: var(--candle);
+      background: rgba(201, 167, 94, 0.06);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: calc(1.5rem + env(safe-area-inset-top)) 1rem calc(3rem + env(safe-area-inset-bottom)); }
+      .lumen-title { font-size: 2rem; }
+      .card-title { font-size: 1.3rem; }
+      .session-line { font-size: 1.2rem; line-height: 1.75; }
+      .stage-label { font-size: 1.5rem; }
+      .duration-contemplation-title { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lumen-container">
+    <!-- HOME -->
+    <div id="screen-home">
+      <header class="lumen-header">
+        <h1 class="lumen-title">Lumen</h1>
+        <p class="lumen-subtitle">a contemplation of beauty</p>
+        <div class="lumen-ornament">✦ ✦ ✦</div>
+      </header>
+      <p class="home-intro">
+        Choose a beauty to contemplate. You will be led through four stages —
+        <em>Seeing, Understanding, Ascending, Resting</em> — from what is
+        seen to the One who is seen in all seeing.
+      </p>
+      <div class="contemplation-list" id="contemplation-list"></div>
+    </div>
+
+    <!-- DURATION -->
+    <div id="screen-duration" class="hidden duration-screen">
+      <button class="back-link" id="duration-back">← return</button>
+      <h2 class="duration-contemplation-title" id="duration-title"></h2>
+      <p class="duration-epigraph" id="duration-epigraph"></p>
+      <p class="duration-prompt">How long will you stay?</p>
+      <div class="duration-buttons">
+        <button class="duration-btn" data-duration="short">
+          Brief<span class="duration-btn-detail">about five minutes</span>
+        </button>
+        <button class="duration-btn" data-duration="medium">
+          Unhurried<span class="duration-btn-detail">ten to fifteen minutes</span>
+        </button>
+        <button class="duration-btn" data-duration="long">
+          At length<span class="duration-btn-detail">twenty minutes or more</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SESSION -->
+    <div id="screen-session" class="hidden session-screen">
+      <div class="session-progress" id="session-progress"></div>
+      <div class="stage-header" id="stage-header">
+        <div class="stage-numeral" id="stage-numeral"></div>
+        <h2 class="stage-label" id="stage-label"></h2>
+        <div class="stage-voice" id="stage-voice"></div>
+      </div>
+      <div class="session-content">
+        <p class="session-line" id="session-line"></p>
+      </div>
+      <div class="session-controls">
+        <button class="control-btn" id="session-back">← back</button>
+        <div class="line-counter" id="line-counter"></div>
+        <button class="control-btn primary" id="session-next">continue →</button>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div id="screen-closing" class="hidden closing-screen">
+      <div class="closing-ornament">✦ ✦ ✦</div>
+      <p class="closing-text">Amen.</p>
+      <p class="closing-scripture" id="closing-scripture"></p>
+      <button class="closing-btn" id="closing-done">return to the beauties</button>
+    </div>
+  </div>
+
+  <script src="./contemplations.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    // Register service worker for offline support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
